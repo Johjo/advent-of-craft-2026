@@ -42,7 +42,5 @@ def send(at: str) -> Delivery:
                 0) <= stamped.sent_at < time(
             6, 0):
             return bakery.cooperage.receive(stamped.stamped("CRA").relabel("bread-order"))
-        return bakery.cooperage.receive(stamped.stamped("CRA").relabel("bread-order")) if time(3,
-                                                                                               0) <= stamped.sent_at < time(
-            6, 0) else bakery.post_office.receive(stamped)
+        return bakery.post_office.receive(stamped)
     return  control_center.receive(stamped)
