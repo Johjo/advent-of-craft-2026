@@ -1,6 +1,6 @@
 import pytest
 from town_wiring.old.town import send as send_old
-from town_wiring.old.town import send as send_new
+from town_wiring.new.town import send as send_new
 
 # Alberon: "The wiring is old. Don't fix it, don't trust its comments.
 #           Find when a signal from the pumps reaches my office, then read what my door says."
