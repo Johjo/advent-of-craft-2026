@@ -32,7 +32,7 @@ def send(at: str) -> Delivery:
     parsed_at = _parse(at)
 
     signal1 = Signal("water-level", parsed_at)
-    stamped = Signal(signal1.label, signal1.sent_at, signal1.stamps + ("NUT",))
+    stamped = Signal("water-level", parsed_at, ("NUT",))
     if time(22, 0) <= stamped.sent_at or stamped.sent_at < time(6, 0):
         if time(3,0) <= stamped.sent_at < time(6, 0):
             signal = stamped.stamped("CRA").relabel("bread-order")
