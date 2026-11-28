@@ -21,6 +21,8 @@ def test_a_signal_sent_at_two_in_the_afternoon_lands_at_the_barn():
 
 def test_xx():
     assert unseal("PXRE") == "CKER"
+    assert unseal("Nyoreba") == "Alberon"
+
 
 
 
