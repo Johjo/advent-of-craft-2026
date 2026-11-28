@@ -10,7 +10,7 @@ class Signal:
     stamps: tuple[str, ...] = field(default=())
 
     def stamped(self, stamp: str) -> "Signal":
-        return replace(self, stamps=self.stamps + (stamp,))
+        return Signal(self.label, self.sent_at, self.stamps + (stamp,))
 
     def relabel(self, label: str) -> "Signal":
         return replace(self, label=label)
