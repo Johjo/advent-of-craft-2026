@@ -37,6 +37,5 @@ def send(at: str) -> Delivery:
 
     parsed_at = _parse(at)
 
-    signal = Signal("water-level", parsed_at)
-    stamped = signal.stamped("NUT")
+    stamped = Signal("water-level", parsed_at).stamped("NUT")
     return clock_tower.bakery.receive(stamped) if _after_curfew(stamped.sent_at) else clock_tower.control_center.receive(stamped)
