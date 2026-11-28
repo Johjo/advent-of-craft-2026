@@ -2,7 +2,7 @@ import re
 from datetime import time
 
 from .bakery import Bakery
-from .clock_tower import ClockTower, _after_curfew
+from .clock_tower import ClockTower
 from .control_center import ControlCenter
 from .old_cooperage import OldCooperage
 from .post_office import PostOffice
@@ -37,7 +37,7 @@ def send(at: str) -> Delivery:
     parsed_at = _parse(at)
 
     stamped = Signal("water-level", parsed_at).stamped("NUT")
-    if _after_curfew(stamped.sent_at):
+    if stamped.sent_at >= time(22, 0) or stamped.sent_at < time(6, 0):
         if time(3,0) <= stamped.sent_at < time(6, 0):
             return cooperage.receive(stamped.stamped("CRA").relabel("bread-order"))
         return post_office.receive(stamped)
