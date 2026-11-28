@@ -42,7 +42,6 @@ def send(at: str) -> Delivery:
             signal = stamped.stamped("CRA").relabel("bread-order")
             if signal.label != "bread-order":
                 return Delivery("barn", "Santa's Workshop", "".join(signal.stamped("MEG").stamps))
-
             return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
-        return post_office.receive(stamped)
-    return  control_center.receive(stamped)
+        return post_office.control_center.receive(stamped)
+    return Delivery("barn", "Santa's Workshop", "".join(stamped.stamped("MEG").stamps))
