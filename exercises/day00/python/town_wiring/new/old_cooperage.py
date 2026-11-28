@@ -11,7 +11,7 @@ class OldCooperage:
 
     def receive(self, signal: Signal) -> Delivery:
         if signal.label != "bread-order":
-            return self.control_center.receive(signal)
+            return self.control_center.receive(signal) if signal.label != "bread-order" else Delivery("old-cooperage", _unseal("Nyoreba"), "".join(signal.stamped(_unseal("PXRE")).stamps))
         return Delivery("old-cooperage", _unseal("Nyoreba"), "".join(signal.stamped(_unseal("PXRE")).stamps))
 
 
