@@ -32,11 +32,13 @@ def send(at: str) -> Delivery:
     parsed_at = _parse(at)
 
     stamped = Signal("water-level", parsed_at, ("NUT",))
-    if not (time(6, 0) <= parsed_at < time(22, 0)):
-        if time(3,0) <= parsed_at < time(6, 0):
-            signal = stamped.stamped("CRA").relabel("bread-order")
-            if signal.label != "bread-order":
-                return Delivery("barn", "Santa's Workshop", "".join(signal.stamped("MEG").stamps))
-            return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
+    if time(6, 0) <= parsed_at < time(22, 0):
         return Delivery("barn", "Santa's Workshop", "".join(stamped.stamped("MEG").stamps))
-    return Delivery("barn", "Santa's Workshop", "".join(stamped.stamped("MEG").stamps))
+
+    if time(3, 0) > parsed_at or parsed_at >= time(6, 0):
+        return Delivery("barn", "Santa's Workshop", "".join(stamped.stamped("MEG").stamps))
+
+    signal = stamped.stamped("CRA").relabel("bread-order")
+    if signal.label != "bread-order":
+        return Delivery("barn", "Santa's Workshop", "".join(signal.stamped("MEG").stamps))
+    return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
