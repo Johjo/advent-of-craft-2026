@@ -29,4 +29,9 @@ def _parse(at: str) -> time:
 
 def send(at: str) -> Delivery:
     """Sends a water level reading from the pumps at the given time ("HH:mm") and tells where it ended up."""
-    return _wire().report(_parse(at))
+    control_center = ControlCenter()
+    post_office = PostOffice(control_center)
+    cooperage = OldCooperage(control_center)
+    bakery = Bakery(cooperage, post_office)
+    clock_tower = ClockTower(bakery, control_center)
+    return WaterPumps(clock_tower).report(_parse(at))
