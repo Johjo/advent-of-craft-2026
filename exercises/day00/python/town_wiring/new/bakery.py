@@ -1,6 +1,6 @@
 from datetime import time
 
-from .signal import Delivery, Node, Signal
+from .signal import Node
 
 OVENS_LIT = time(3, 0)
 FIRST_LOAVES = time(6, 0)
@@ -13,7 +13,3 @@ class Bakery:
         self.cooperage = cooperage
         self.post_office = post_office
 
-    def receive(self, signal: Signal) -> Delivery:
-        return self.cooperage.receive(signal.stamped("CRA").relabel("bread-order")) if time(3,
-                                                                                            0) <= signal.sent_at < time(
-            6, 0) else self.post_office.receive(signal)
