@@ -1,4 +1,5 @@
 import pytest
+from town_wiring.old.town import send as send_old
 from town_wiring.old.town import send
 
 # Alberon: "The wiring is old. Don't fix it, don't trust its comments.
@@ -9,9 +10,9 @@ from hypothesis import given, strategies as st
 
 @given(st.integers(min_value=0, max_value=23), st.integers(min_value=0, max_value=59))
 def test_xxx(hour, minute):
-    assert send(f"{hour:02}:{minute:02}").landed_at == send(f"{hour:02}:{minute:02}").landed_at
-    assert send(f"{hour:02}:{minute:02}").door_code == send(f"{hour:02}:{minute:02}").door_code
-    assert send(f"{hour:02}:{minute:02}").signed_by == send(f"{hour:02}:{minute:02}").signed_by
+    assert send_old(f"{hour:02}:{minute:02}").landed_at == send(f"{hour:02}:{minute:02}").landed_at
+    assert send_old(f"{hour:02}:{minute:02}").door_code == send(f"{hour:02}:{minute:02}").door_code
+    assert send_old(f"{hour:02}:{minute:02}").signed_by == send(f"{hour:02}:{minute:02}").signed_by
 
 def test_a_signal_sent_at_two_in_the_afternoon_lands_at_the_barn():
     assert send("14:00").landed_at == "barn"
