@@ -38,4 +38,4 @@ def send(at: str) -> Delivery:
         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
 
     signal = Signal("xxx", parsed_at, ("NUT", "CRA"))
-    return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
+    return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(("NUT", "CRA", _unseal("PXRE"))))
