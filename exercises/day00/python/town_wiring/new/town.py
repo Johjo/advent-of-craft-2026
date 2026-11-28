@@ -37,7 +37,7 @@ def send(at: str) -> Delivery:
     parsed_at = _parse(at)
 
     stamped = Signal("water-level", parsed_at).stamped("NUT")
-    if stamped.sent_at >= time(22, 0) or stamped.sent_at < time(6, 0):
+    if time(22, 0) <= stamped.sent_at or stamped.sent_at < time(6, 0):
         if time(3,0) <= stamped.sent_at < time(6, 0):
             return cooperage.receive(stamped.stamped("CRA").relabel("bread-order"))
         return post_office.receive(stamped)
