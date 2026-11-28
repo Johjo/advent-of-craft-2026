@@ -1,6 +1,4 @@
-from datetime import time
-
-from .signal import Delivery, Node, Signal
+from .signal import Node
 
 
 class WaterPumps:
@@ -8,6 +6,3 @@ class WaterPumps:
 
     def __init__(self, clock_tower: Node) -> None:
         self.clock_tower = clock_tower
-
-    def report(self, parsed_at: time) -> Delivery:
-        return self.clock_tower.receive(Signal("water-level", parsed_at))

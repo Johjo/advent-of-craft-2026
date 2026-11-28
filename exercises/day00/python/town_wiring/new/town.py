@@ -6,7 +6,7 @@ from .clock_tower import ClockTower
 from .control_center import ControlCenter
 from .old_cooperage import OldCooperage
 from .post_office import PostOffice
-from .signal import Delivery
+from .signal import Delivery, Signal
 from .water_pumps import WaterPumps
 
 
@@ -37,4 +37,4 @@ def send(at: str) -> Delivery:
 
     parsed_at = _parse(at)
 
-    return WaterPumps(clock_tower).report(parsed_at)
+    return clock_tower.receive(Signal("water-level", parsed_at))
