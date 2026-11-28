@@ -15,4 +15,4 @@ class ClockTower:
 
 
 def _after_curfew(at: time) -> bool:
-    return at >= time(22, 0) or at < time(6, 1)
+    return at >= time(22, 0) or at < time(6, 0)
