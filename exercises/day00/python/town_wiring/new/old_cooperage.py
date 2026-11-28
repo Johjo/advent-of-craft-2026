@@ -6,12 +6,12 @@ from .signal import Delivery, Node, Signal
 class OldCooperage:
     """Barrel storage in the backstreet. Unused."""
 
-    def __init__(self, return_line: Node) -> None:
-        self._return_line = return_line
+    def __init__(self, control_center: Node) -> None:
+        self.control_center = control_center
 
     def receive(self, signal: Signal) -> Delivery:
         if signal.label != "bread-order":
-            return self._return_line.receive(signal)
+            return self.control_center.receive(signal)
         # A. - temporary, until 1 December
         stamped = signal.stamped(_unseal("PXRE"))
         return Delivery("old-cooperage", _unseal("Nyoreba"), "".join(stamped.stamps))

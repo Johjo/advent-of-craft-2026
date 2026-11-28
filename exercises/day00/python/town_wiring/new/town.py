@@ -11,11 +11,11 @@ from .water_pumps import WaterPumps
 
 
 def _wire() -> WaterPumps:
-    barn = ControlCenter()
-    post_office = PostOffice(barn)
-    cooperage = OldCooperage(barn)
+    control_center = ControlCenter()
+    post_office = PostOffice(control_center)
+    cooperage = OldCooperage(control_center)
     bakery = Bakery(cooperage, post_office)
-    clock_tower = ClockTower(bakery, barn)
+    clock_tower = ClockTower(bakery, control_center)
     return WaterPumps(clock_tower)
 
 
