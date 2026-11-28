@@ -12,9 +12,7 @@ class OldCooperage:
     def receive(self, signal: Signal) -> Delivery:
         if signal.label != "bread-order":
             return self.control_center.receive(signal)
-        # A. - temporary, until 1 December
-        stamped = signal.stamped(_unseal("PXRE"))
-        return Delivery("old-cooperage", _unseal("Nyoreba"), "".join(stamped.stamps))
+        return Delivery("old-cooperage", _unseal("Nyoreba"), "".join(signal.stamped(_unseal("PXRE")).stamps))
 
 
 def _unseal(scrambled: str) -> str:
