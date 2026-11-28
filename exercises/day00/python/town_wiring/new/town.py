@@ -31,7 +31,8 @@ def send(at: str) -> Delivery:
     """Sends a water level reading from the pumps at the given time ("HH:mm") and tells where it ended up."""
     parsed_at = _parse(at)
 
-    stamped = Signal("water-level", parsed_at).stamped("NUT")
+    signal1 = Signal("water-level", parsed_at)
+    stamped = Signal(signal1.label, signal1.sent_at, signal1.stamps + ("NUT",))
     if time(22, 0) <= stamped.sent_at or stamped.sent_at < time(6, 0):
         if time(3,0) <= stamped.sent_at < time(6, 0):
             signal = stamped.stamped("CRA").relabel("bread-order")
