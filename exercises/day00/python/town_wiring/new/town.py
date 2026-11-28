@@ -37,5 +37,5 @@ def send(at: str) -> Delivery:
     if not (time(3, 0) <= parsed_at < time(6, 0)):
         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
 
-    signal = Signal("bread-order", parsed_at, ("NUT", "CRA"))
+    signal = Signal("xxx", parsed_at, ("NUT", "CRA"))
     return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
