@@ -30,8 +30,6 @@ def _parse(at: str) -> time:
 def send(at: str) -> Delivery:
     """Sends a water level reading from the pumps at the given time ("HH:mm") and tells where it ended up."""
     control_center = ControlCenter()
-    post_office = PostOffice(control_center)
-    cooperage = OldCooperage(control_center)
 
     parsed_at = _parse(at)
 
