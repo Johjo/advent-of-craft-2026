@@ -31,10 +31,10 @@ def send(at: str) -> Delivery:
     """Sends a water level reading from the pumps at the given time ("HH:mm") and tells where it ended up."""
     parsed_at = _parse(at)
 
-    stamped = Signal("water-level", parsed_at, ("NUT",))
     if time(6, 0) <= parsed_at < time(22, 0):
         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
 
+    stamped = Signal("water-level", parsed_at, ("NUT",))
     if not (time(3, 0) <= parsed_at < time(6, 0)):
         return Delivery("barn", "Santa's Workshop", "".join(stamped.stamped("MEG").stamps))
 
