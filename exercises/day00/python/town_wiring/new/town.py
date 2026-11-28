@@ -38,7 +38,4 @@ def send(at: str) -> Delivery:
         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
 
     signal = Signal("bread-order", parsed_at, ("NUT", "CRA"))
-    if signal.label != "bread-order":
-        raise NotImplementedError()
-        return Delivery("barn", "Santa's Workshop", "".join(signal.stamped("MEG").stamps))
     return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
