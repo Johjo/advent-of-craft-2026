@@ -32,7 +32,6 @@ def send(at: str) -> Delivery:
     control_center = ControlCenter()
     post_office = PostOffice(control_center)
     cooperage = OldCooperage(control_center)
-    bakery = Bakery(cooperage, post_office)
 
     parsed_at = _parse(at)
 
