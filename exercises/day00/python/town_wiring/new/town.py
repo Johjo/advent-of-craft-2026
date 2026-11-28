@@ -33,7 +33,8 @@ def send(at: str) -> Delivery:
 
     stamped = Signal("water-level", parsed_at, ("NUT",))
     if time(6, 0) <= parsed_at < time(22, 0):
-        return Delivery("barn", "Santa's Workshop", "".join(stamped.stamped("MEG").stamps))
+        stamped = Signal("water-level", parsed_at, ("NUT", "MEG"))
+        return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
 
     if not (time(3, 0) <= parsed_at < time(6, 0)):
         return Delivery("barn", "Santa's Workshop", "".join(stamped.stamped("MEG").stamps))
