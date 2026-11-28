@@ -39,5 +39,5 @@ def send(at: str) -> Delivery:
 
     stamped = Signal("water-level", parsed_at).stamped("NUT")
     if _after_curfew(stamped.sent_at):
-        return bakery.receive(stamped) if _after_curfew(stamped.sent_at) else control_center.receive(stamped)
+        return bakery.receive(stamped)
     return bakery.receive(stamped) if _after_curfew(stamped.sent_at) else control_center.receive(stamped)
