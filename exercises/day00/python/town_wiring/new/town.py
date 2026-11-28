@@ -4,7 +4,7 @@ from datetime import time
 from .bakery import Bakery
 from .clock_tower import ClockTower
 from .control_center import ControlCenter
-from .old_cooperage import OldCooperage
+from .old_cooperage import OldCooperage, _unseal
 from .post_office import PostOffice
 from .signal import Delivery, Signal
 from .water_pumps import WaterPumps
@@ -39,6 +39,13 @@ def send(at: str) -> Delivery:
     stamped = Signal("water-level", parsed_at).stamped("NUT")
     if time(22, 0) <= stamped.sent_at or stamped.sent_at < time(6, 0):
         if time(3,0) <= stamped.sent_at < time(6, 0):
-            return cooperage.receive(stamped.stamped("CRA").relabel("bread-order"))
+            signal = stamped.stamped("CRA").relabel("bread-order")
+            return cooperage.control_center.receive(
+                signal) if signal.label != "bread-order" else Delivery("old-cooperage",
+                                                                       _unseal("Nyoreba"),
+                                                                       "".join(
+                                                                           signal.stamped(
+                                                                               _unseal(
+                                                                                   "PXRE")).stamps))
         return post_office.receive(stamped)
     return  control_center.receive(stamped)
