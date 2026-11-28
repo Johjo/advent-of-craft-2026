@@ -26,10 +26,9 @@ def test_xx():
 
 
 
-@pytest.mark.skip()
 def test_a_signal_sent_WHEN_reaches_alberon():
     assert send_old("04:00").signed_by == "Alberon"
 
 @pytest.mark.skip()
 def test_the_door_code_is():
-    assert send_old(WHEN).door_code == "???"
+    assert send_old("04:00").door_code == "???"
