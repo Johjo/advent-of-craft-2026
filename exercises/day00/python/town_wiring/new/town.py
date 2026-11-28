@@ -38,6 +38,12 @@ def send(at: str) -> Delivery:
 
     stamped = Signal("water-level", parsed_at).stamped("NUT")
     if _after_curfew(stamped.sent_at):
+        if time(3,
+                0) <= stamped.sent_at < time(
+            6, 0):
+            return bakery.cooperage.receive(stamped.stamped("CRA").relabel("bread-order")) if time(3,
+                                                                                                   0) <= stamped.sent_at < time(
+                6, 0) else bakery.post_office.receive(stamped)
         return bakery.cooperage.receive(stamped.stamped("CRA").relabel("bread-order")) if time(3,
                                                                                                0) <= stamped.sent_at < time(
             6, 0) else bakery.post_office.receive(stamped)
