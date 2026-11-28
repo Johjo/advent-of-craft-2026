@@ -19,8 +19,6 @@ def _wire() -> WaterPumps:
     return WaterPumps(clock_tower)
 
 
-_pumps = _wire()
-
 
 def _parse(at: str) -> time:
     match = re.fullmatch(r"([01]\d|2[0-3]):([0-5]\d)", at)
@@ -31,4 +29,4 @@ def _parse(at: str) -> time:
 
 def send(at: str) -> Delivery:
     """Sends a water level reading from the pumps at the given time ("HH:mm") and tells where it ended up."""
-    return _pumps.report(_parse(at))
+    return _wire().report(_parse(at))

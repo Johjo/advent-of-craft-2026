@@ -9,15 +9,15 @@ DAWN = time(6, 0)
 class ClockTower:
     """Main hub: every system in town reports here."""
 
-    def __init__(self, night_line: Node, day_line: Node) -> None:
-        self._night_line = night_line
-        self._day_line = day_line
+    def __init__(self, bakery: Node, control_center: Node) -> None:
+        self.bakery = bakery
+        self.control_center = control_center
 
     def receive(self, signal: Signal) -> Delivery:
         stamped = signal.stamped("NUT")
         if _after_curfew(stamped.sent_at):
-            return self._night_line.receive(stamped)
-        return self._day_line.receive(stamped)
+            return self.bakery.receive(stamped)
+        return self.control_center.receive(stamped)
 
 
 def _after_curfew(at: time) -> bool:
