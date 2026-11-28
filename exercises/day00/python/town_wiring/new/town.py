@@ -40,10 +40,9 @@ def send(at: str) -> Delivery:
     if time(22, 0) <= stamped.sent_at or stamped.sent_at < time(6, 0):
         if time(3,0) <= stamped.sent_at < time(6, 0):
             signal = stamped.stamped("CRA").relabel("bread-order")
-
             if signal.label != "bread-order":
-                return cooperage.control_center.receive(
-                    signal)
+                return Delivery("barn", "Santa's Workshop", "".join(signal.stamped("MEG").stamps))
+
             return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
         return post_office.receive(stamped)
     return  control_center.receive(stamped)
