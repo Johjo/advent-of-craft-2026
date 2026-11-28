@@ -9,5 +9,5 @@ class WaterPumps:
     def __init__(self, clock_tower: Node) -> None:
         self.clock_tower = clock_tower
 
-    def report(self, at: time) -> Delivery:
-        return self.clock_tower.receive(Signal("water-level", at))
+    def report(self, parsed_at: time) -> Delivery:
+        return self.clock_tower.receive(Signal("water-level", parsed_at))

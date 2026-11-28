@@ -34,4 +34,7 @@ def send(at: str) -> Delivery:
     cooperage = OldCooperage(control_center)
     bakery = Bakery(cooperage, post_office)
     clock_tower = ClockTower(bakery, control_center)
-    return WaterPumps(clock_tower).report(_parse(at))
+
+    parsed_at = _parse(at)
+
+    return WaterPumps(clock_tower).report(parsed_at)
