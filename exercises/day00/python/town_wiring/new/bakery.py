@@ -14,6 +14,6 @@ class Bakery:
         self.post_office = post_office
 
     def receive(self, signal: Signal) -> Delivery:
-        if OVENS_LIT <= signal.sent_at < FIRST_LOAVES:
+        if time(3, 0) <= signal.sent_at < time(6, 0):
             return self.cooperage.receive(signal.stamped("CRA").relabel("bread-order"))
         return self.post_office.receive(signal)
