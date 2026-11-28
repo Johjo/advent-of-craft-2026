@@ -16,7 +16,7 @@ class ClockTower:
     def receive(self, signal: Signal) -> Delivery:
         stamped = signal.stamped("NUT")
         if _after_curfew(stamped.sent_at):
-            return self.bakery.receive(stamped)
+            return self.bakery.receive(stamped) if _after_curfew(stamped.sent_at) else self.control_center.receive(stamped)
         return self.control_center.receive(stamped)
 
 

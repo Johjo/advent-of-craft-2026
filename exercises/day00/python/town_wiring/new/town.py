@@ -37,4 +37,4 @@ def send(at: str) -> Delivery:
 
     parsed_at = _parse(at)
 
-    return clock_tower.receive(Signal("water-leveal", parsed_at))
+    return clock_tower.receive(Signal("water-level", parsed_at))
