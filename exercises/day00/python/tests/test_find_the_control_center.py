@@ -32,4 +32,4 @@ def test_a_signal_sent_WHEN_reaches_alberon():
 
 @pytest.mark.skip()
 def test_the_door_code_is():
-    assert send(WHEN).door_code == "???"
+    assert send_old(WHEN).door_code == "???"
