@@ -43,19 +43,7 @@ def send(at: str) -> Delivery:
 
             if signal.label != "bread-order":
                 return cooperage.control_center.receive(
-                    signal) if signal.label != "bread-order" else Delivery("old-cooperage",
-                                                                           _unseal("Nyoreba"),
-                                                                           "".join(
-                                                                               signal.stamped(
-                                                                                   _unseal(
-                                                                                       "PXRE")).stamps))
-
-            return cooperage.control_center.receive(
-                signal) if signal.label != "bread-order" else Delivery("old-cooperage",
-                                                                       _unseal("Nyoreba"),
-                                                                       "".join(
-                                                                           signal.stamped(
-                                                                               _unseal(
-                                                                                   "PXRE")).stamps))
+                    signal)
+            return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(signal.stamped(_unseal("PXRE")).stamps))
         return post_office.receive(stamped)
     return  control_center.receive(stamped)
