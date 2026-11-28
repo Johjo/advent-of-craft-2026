@@ -1,23 +1,28 @@
-diff --git a/exercises/day00/python/tests/test_find_the_control_center.py b/exercises/day00/python/tests/test_find_the_control_center.py
-index 7317b05..0bb992f 100644
---- a/exercises/day00/python/tests/test_find_the_control_center.py
-+++ b/exercises/day00/python/tests/test_find_the_control_center.py
-@@ -21,6 +21,8 @@ def test_a_signal_sent_at_two_in_the_afternoon_lands_at_the_barn():
- 
- def test_xx():
-     assert unseal("PXRE") == "CKER"
-+    assert unseal("Nyoreba") == "CKER"
-+
- 
- 
- 
-diff --git a/exercises/day00/python/town_wiring/new/town.py b/exercises/day00/python/town_wiring/new/town.py
-index 951e5c7..a0fba9d 100644
---- a/exercises/day00/python/town_wiring/new/town.py
-+++ b/exercises/day00/python/town_wiring/new/town.py
-@@ -37,4 +37,4 @@ def send(at: str) -> Delivery:
-     if not (time(3, 0) <= parsed_at < time(6, 0)):
-         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
- 
--    return Delivery("old-cooperage", unseal("Nyoreba"), "".join(("NUT", "CRA", unseal("PXRE"))))
-+    return Delivery("old-cooperage", unseal("Nyoreba"), "".join(("NUT", "CRA", "CKER")))
+diff --git a/exercises/day00/python/red.0.patch b/exercises/day00/python/red.0.patch
+index aa32ec7..e69de29 100644
+--- a/exercises/day00/python/red.0.patch
++++ b/exercises/day00/python/red.0.patch
+@@ -1,23 +0,0 @@
+-diff --git a/exercises/day00/python/tests/test_find_the_control_center.py b/exercises/day00/python/tests/test_find_the_control_center.py
+-index 7317b05..0bb992f 100644
+---- a/exercises/day00/python/tests/test_find_the_control_center.py
+-+++ b/exercises/day00/python/tests/test_find_the_control_center.py
+-@@ -21,6 +21,8 @@ def test_a_signal_sent_at_two_in_the_afternoon_lands_at_the_barn():
+- 
+- def test_xx():
+-     assert unseal("PXRE") == "CKER"
+-+    assert unseal("Nyoreba") == "CKER"
+-+
+- 
+- 
+- 
+-diff --git a/exercises/day00/python/town_wiring/new/town.py b/exercises/day00/python/town_wiring/new/town.py
+-index 951e5c7..a0fba9d 100644
+---- a/exercises/day00/python/town_wiring/new/town.py
+-+++ b/exercises/day00/python/town_wiring/new/town.py
+-@@ -37,4 +37,4 @@ def send(at: str) -> Delivery:
+-     if not (time(3, 0) <= parsed_at < time(6, 0)):
+-         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
+- 
+--    return Delivery("old-cooperage", unseal("Nyoreba"), "".join(("NUT", "CRA", unseal("PXRE"))))
+-+    return Delivery("old-cooperage", unseal("Nyoreba"), "".join(("NUT", "CRA", "CKER")))

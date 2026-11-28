@@ -37,4 +37,4 @@ def send(at: str) -> Delivery:
     if not (time(3, 0) <= parsed_at < time(6, 0)):
         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
 
-    return Delivery("old-cooperage", unseal("Nyoreba"), "".join(("NUT", "CRA", "CKER")))
+    return Delivery("old-cooperage", "Alberon", "".join(("NUT", "CRA", "CKER")))
