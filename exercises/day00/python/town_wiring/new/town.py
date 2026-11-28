@@ -4,7 +4,7 @@ from datetime import time
 from .bakery import Bakery
 from .clock_tower import ClockTower
 from .control_center import ControlCenter
-from .old_cooperage import OldCooperage, _unseal
+from .old_cooperage import OldCooperage, unseal
 from .post_office import PostOffice
 from .signal import Delivery, Signal
 from .water_pumps import WaterPumps
@@ -37,4 +37,4 @@ def send(at: str) -> Delivery:
     if not (time(3, 0) <= parsed_at < time(6, 0)):
         return Delivery("barn", "Santa's Workshop", "".join(("NUT", "MEG")))
 
-    return Delivery("old-cooperage",_unseal("Nyoreba"),"".join(("NUT", "CRA", _unseal("PXRE"))))
+    return Delivery("old-cooperage", unseal("Nyoreba"), "".join(("NUT", "CRA", unseal("PXRE"))))

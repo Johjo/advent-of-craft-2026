@@ -10,5 +10,5 @@ class OldCooperage:
         self.control_center = control_center
 
 
-def _unseal(scrambled: str) -> str:
+def unseal(scrambled: str) -> str:
     return codecs.decode(scrambled, "rot13")

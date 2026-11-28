@@ -1,6 +1,7 @@
 import pytest
 from town_wiring.old.town import send as send_old
 from town_wiring.new.town import send as send_new
+from town_wiring.new.old_cooperage import unseal
 
 # Alberon: "The wiring is old. Don't fix it, don't trust its comments.
 #           Find when a signal from the pumps reaches my office, then read what my door says."
@@ -16,6 +17,11 @@ def test_xxx(hour, minute):
 
 def test_a_signal_sent_at_two_in_the_afternoon_lands_at_the_barn():
     assert send_old("14:00").landed_at == "barn"
+
+
+def test_xx():
+    unseal("PXRE")
+
 
 
 @pytest.mark.skip()
